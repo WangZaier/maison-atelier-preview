@@ -190,7 +190,7 @@ dialog:modal::backdrop{overflow:hidden;overscroll-behavior:contain}
 .hero{background:#fffdfa}
 #desc{max-width:32em}
 #zoomdialog .panActions{min-width:0}
-#zoomdialog .top2 h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#zoomdialog .top2 h2{overflow-wrap:break-word;white-space:normal;line-height:1.22;min-width:0}
 @media(max-width:720px){
  .top .nom span{display:none}.tools .design{border:0;padding:0}
  .tools .inline{gap:4px;font-size:13px}
@@ -229,6 +229,37 @@ dialog:modal::backdrop{overflow:hidden;overscroll-behavior:contain}
 #panStatus{position:absolute;inset:0;background:#202823;color:#fffaf0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px}
 #again{padding:10px 19px;border:1px solid currentColor;border-radius:4px}
 #again:hover{color:#ffe3b0}
+
+#stillBox{width:100%;height:100%;display:flex;overflow:auto;overscroll-behavior:contain;scrollbar-color:#655b4c #202823}
+#stillBox:focus-visible{outline:2px solid #f5dcaf;outline-offset:-2px}
+#zoomdialog #stillBox #enlarge{display:block;flex:none;margin:auto;user-select:none}
+#zoomdialog #stillBox.pixel #enlarge{max-width:none;max-height:none;width:3000px;height:2250px;cursor:grab}
+#zoomdialog #stillBox.pixel #enlarge:active{cursor:grabbing}
+#actual,#photoLight{padding:0 13px;border:1px solid #ffffff85;border-radius:5px;min-height:40px;white-space:nowrap}
+#actual[aria-pressed="true"]{background:#f9f4e6;color:#203029}
+#bigNumber{font-variant-numeric:tabular-nums;min-width:50px;text-align:center}
+#bigTools{gap:10px}
+@media (max-width:480px){
+ #bigTools{gap:7px}#actual,#photoLight{padding-inline:10px}#zoomdialog .d-footer{padding-block:5px}
+}
+@media(pointer:coarse){
+ #zoomdialog button,#zoomdialog a,#zoomdialog #space{min-height:44px;min-width:44px}
+ #zoomdialog .step{flex:none}
+ .photoTools button{min-width:44px;min-height:44px}
+ #ports button{min-height:44px}
+}
+@media(max-width:430px){
+ #panTools #reset svg,#pins svg{display:none}
+ #zoomdialog #panTools{gap:4px}
+ #zoomdialog #space{min-width:75px;max-width:100px;font-size:13px}
+ #pins,#vrLight{padding-inline:6px}
+}
+@media(max-width:347px){
+ #zoomdialog #panTools{gap:2px}
+ #zoomdialog #space{min-width:70px;width:72px;padding-inline:3px}
+ #bigTools{gap:4px}
+ #zoomdialog .top2 .row{gap:4px}
+}
 </style></head>
 <body><a class="skip" href="#active">跳到当前空间</a>
 <div class="shell">
@@ -269,9 +300,9 @@ dialog:modal::backdrop{overflow:hidden;overscroll-behavior:contain}
 </dialog>
 <dialog id="sheetdialog" aria-labelledby="sheetTitle"><div class="top2"><h2 id="sheetTitle">尺寸平面</h2><div class="row"><a id="saveSheet" download="图纸.svg" class="inline"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v5h16v-5m-8-12v12m-5-5 5 5 5-5"/></svg>保存图纸</a><button type="button" class="x" data-close aria-label="关闭" autofocus><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div><div class="content"><img id="drawing" alt=""></div><div class="d-footer"><span>示意尺寸以毫米计，现场复尺后再定施工做法。</span><button class="docLink" id="switchSheet" type="button">查看剖面</button></div></dialog>
 <dialog id="zoomdialog" aria-labelledby="photoTitle"><div class="top2"><h2 id="photoTitle"></h2><div class="row"><a class="inline" id="save" download="效果图.webp"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v5h16v-5m-8-12v12m-5-5 5 5 5-5"/></svg>保存图片</a><button type="button" class="x" data-close aria-label="关闭" autofocus><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
- <div class="content"><img id="enlarge" alt=""><canvas id="pan" tabindex="0" aria-label="拖动或使用方向键环视，滚轮缩放" hidden></canvas><div id="ports" aria-label="通往相邻空间" role="group" hidden></div><div id="panStatus" hidden><span role="status"></span><button type="button" id="again" hidden>重新载入</button></div></div>
+ <div class="content"><div id="stillBox" tabindex="-1" role="region" aria-label="原图，查看原尺寸时可用方向键平移"><img id="enlarge" alt="" draggable="false"></div><canvas id="pan" tabindex="0" aria-label="拖动或使用方向键环视，滚轮缩放" hidden></canvas><div id="ports" aria-label="通往相邻空间" role="group" hidden></div><div id="panStatus" hidden><span role="status"></span><button type="button" id="again" hidden>重新载入</button></div></div>
  <div class="d-footer"><div class="panActions" id="panTools" hidden><button type="button" class="step" id="wide" aria-label="缩小"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/></svg></button><button type="button" id="reset" class="inline"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.5 7"/></svg>复位</button><button type="button" class="step" id="tele" aria-label="放大"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></button><button type="button" class="inline navigator" id="pins" aria-pressed="true" aria-controls="ports" title="显示或隐藏空间导航"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-7.8 7-13a7 7 0 1 0-14 0c0 5.2 7 13 7 13Z"/><circle cx="12" cy="9" r="2.5"/></svg>导航</button><select id="space" aria-label="切换环视空间"><option value="0">客厅</option><option value="4">餐厅</option><option value="6">玄关</option><option value="9">过道</option><option value="10">主卧</option><option value="12">休闲阳台</option><option value="13">卫生间</option><option value="15">干区</option><option value="16">厨房</option><option value="17">书房</option><option value="18">次卧</option><option value="19">生活阳台</option></select></div>
- <div class="panActions" id="bigTools"><button type="button" class="step" data-big="-1" aria-label="上一张"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m10 5-7 7 7 7M3 12h18"/></svg></button><span id="bigNumber"></span><button type="button" class="step" data-big="1" aria-label="下一张"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l7 7-7 7M21 12H3"/></svg></button></div></div>
+ <div class="panActions" id="bigTools"><button type="button" class="step" data-big="-1" aria-label="上一张"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m10 5-7 7 7 7M3 12h18"/></svg></button><span id="bigNumber"></span><button type="button" class="step" data-big="1" aria-label="下一张"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l7 7-7 7M21 12H3"/></svg></button><button type="button" id="actual" aria-pressed="false" aria-controls="stillBox" title="原尺寸查看材质，拖动图片或使用方向键平移">原尺寸</button></div></div>
 </dialog>
 <dialog id="overhead" aria-labelledby="modelTitle" closedby="any">
  <div class="top2"><h2 id="modelTitle">全屋鸟瞰</h2>
@@ -342,17 +373,48 @@ still.addEventListener('load',()=>{if(!still.hidden)pending()});
 still.addEventListener('error',()=>{
  if(zoom.open&&!still.hidden)pending('这张图片没能载入，请检查网络后重试。',()=>{pending('正在载入图片…');still.src=one('#save').href})
 });
-function showBig(){
+const fullBox=one('#stillBox'),actual=one('#actual'),photoLight=one('#photoLight');
+function pixelView(enter,u=.5,v=.5){
+ fullBox.classList.toggle('pixel',enter);actual.setAttribute('aria-pressed',String(enter));
+ fullBox.tabIndex=enter?0:-1;
+ if(enter){
+    fullBox.scrollLeft=3000*u-fullBox.clientWidth*.5;fullBox.scrollTop=2250*v-fullBox.clientHeight*.5;
+    fullBox.focus({preventScroll:true})
+ }else{fullBox.scrollTo(0,0)}
+}
+actual.addEventListener('click',()=>pixelView(!fullBox.classList.contains('pixel')));
+photoLight?.addEventListener('click',()=>{setLight(!dusk);showBig(true)});
+still.addEventListener('dblclick',ev=>{
+ if(bigTools.hidden||!still.naturalWidth)return;
+ if(fullBox.classList.contains('pixel')){pixelView(false);return}
+ const r=fullBox.getBoundingClientRect(),k=Math.min(r.width/3000,r.height/2250);
+ const u=.5+(ev.clientX-r.left-.5*r.width)/(3000*k),v=.5+(ev.clientY-r.top-.5*r.height)/(2250*k)
+ if(u>=0&&u<=1&&v>=0&&v<=1)pixelView(true,u,v)
+});
+let inspect=null;
+fullBox.addEventListener('pointerdown',ev=>{
+ if(!fullBox.classList.contains('pixel')||ev.pointerType!=='mouse'||ev.button!==0||ev.target!==still)return;
+ still.setPointerCapture(ev.pointerId)
+ inspect={id:ev.pointerId,x:ev.clientX,y:ev.clientY,left:fullBox.scrollLeft,top:fullBox.scrollTop}
+});
+fullBox.addEventListener('pointermove',ev=>{
+ if(inspect?.id!==ev.pointerId)return;
+ fullBox.scrollLeft=inspect.left+inspect.x-ev.clientX;fullBox.scrollTop=inspect.top+inspect.y-ev.clientY
+});
+for(const t of ['lostpointercapture','pointerup','pointercancel'])fullBox.addEventListener(t,()=>inspect=null);
+function showBig(keep=false){
+ if(keep!==true)pixelView(false);
+ if(photoLight)photoLight.textContent=dusk?'日景':'晚景';
  pending();ports.hidden=true;ready=false;
  viewToken++;let d=shots[current];
- still.hidden=false;pano.hidden=true;panTools.hidden=true;bigTools.hidden=false;
+ fullBox.hidden=false;still.hidden=false;pano.hidden=true;panTools.hidden=true;bigTools.hidden=false;
  const img=film[current].querySelector('img');
  still.src='photos/'+d.key+suffix()+'.jpg';still.alt=img.alt;one('#save').href=still.src;one('#save').download='法式居所-'+d.name+'-'+labelTime()+'.jpg';
  one('#photoTitle').textContent=d.name+' · '+labelTime();one('#bigNumber').textContent=num(current+1)+' / '+shots.length;
  if(!zoom.open)zoom.showModal()
 }
 all('[data-big]').forEach(el=>el.onclick=()=>{go(current+Number(el.dataset.big),true);showBig()});
-one('#expand').onclick=showBig;
+one('#expand').onclick=()=>showBig();
 film.forEach((el,i)=>el.addEventListener('click',e=>{if(current===i)showBig()}));
 const rot={yaw:0,pitch:0,fov:74};
 let pipeline=null,ready=false;
@@ -468,12 +530,12 @@ async function immersive(hold=false){
  let key=shots[current].room,token=++viewToken;ready=false;
  one('#photoTitle').textContent=shots[current].name+' · 载入全景…';
  pano.style.visibility='hidden';station.value=String(shots.findIndex(d=>d.room===key));one('#save').href=pathVR(key);one('#save').download='法式居所-'+shots[current].name+'-'+labelTime()+'-360.jpg';
- still.hidden=true;pano.hidden=false;bigTools.hidden=true;panTools.hidden=false;
+ pixelView(false);fullBox.hidden=true;still.hidden=true;pano.hidden=false;bigTools.hidden=true;panTools.hidden=false;
  if(!zoom.open)zoom.showModal();
  let waitingImage=false
  const delay=setTimeout(()=>{if(zoom.open&&token===viewToken&&!ready)pending('正在载入'+station.selectedOptions[0].text+'全景…')},410)
  try{
-  if(!pipeline)pipeline=webglView();
+  if(!pipeline)pipeline=webglView()||softwareView();
   if(!pipeline)throw Error('WebGL');
   waitingImage=true;const item=new Image();
   item.src=await sphereSource(pathVR(key));await item.decode();waitingImage=false;
@@ -487,11 +549,11 @@ async function immersive(hold=false){
    pending('全景图没能载入，请检查网络后重试。',()=>immersive(hold))
    return
   }
-  pano.hidden=true;panTools.hidden=true;still.hidden=false;still.src=pathVR(key);still.alt='此浏览器仅支持查看展开的全景图';one('#photoTitle').textContent='全景展开图 · 请启用 WebGL 环视';
+  pano.hidden=true;panTools.hidden=true;fullBox.hidden=false;still.hidden=false;still.src=pathVR(key);still.alt='此浏览器仅支持查看展开的全景图';one('#photoTitle').textContent='全景展开图 · 当前浏览器无法环视';
  }finally{clearTimeout(delay)}
 }
-pano.addEventListener('webglcontextlost',ev=>{ev.preventDefault();ports.hidden=true;ready=false;pipeline=null;if(zoom.open&&!pano.hidden){pano.hidden=true;panTools.hidden=true;still.hidden=false;still.src=pathVR(shots[current].room);still.alt='展开的全景图';one('#photoTitle').textContent='全景展开图 · 可关闭后重新打开'}})
-zoom.addEventListener('close',()=>{mark360(false);pending();ports.hidden=true;viewToken++;ready=false;cancelAnimationFrame(frameWait);touches.clear()});
+pano.addEventListener('webglcontextlost',ev=>{ev.preventDefault();ports.hidden=true;ready=false;pipeline=null;if(zoom.open&&!pano.hidden){pano.hidden=true;panTools.hidden=true;fullBox.hidden=false;still.hidden=false;still.src=pathVR(shots[current].room);still.alt='展开的全景图';one('#photoTitle').textContent='全景展开图 · 可关闭后重新打开'}})
+zoom.addEventListener('close',()=>{mark360(false);pending();pipeline?.release?.();ports.hidden=true;viewToken++;ready=false;cancelAnimationFrame(frameWait);touches.clear()});
 one('#immerse').onclick=()=>immersive();one('#reset').onclick=orient;one('#tele').onclick=()=>lens(-8);one('#wide').onclick=()=>lens(8);
 let touches=new Map(),pinch=0;
 const span=()=>{const [a,b]=[...touches.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
@@ -513,6 +575,7 @@ window.addEventListener('keydown',ev=>{
   if(ev.key==='+'||ev.key==='=')lens(-6);if(ev.key==='-')lens(6);if(ev.key==='Home')orient();
   return
  }
+ if(zoom.open&&ev.target===fullBox&&fullBox.classList.contains('pixel'))return;
  if(zoom.open){if(['ArrowLeft','ArrowRight'].includes(ev.key)){ev.preventDefault();go(current+(ev.key==='ArrowLeft'?-1:1),true);showBig()}return}
  arrow(ev)
 });
@@ -585,4 +648,57 @@ if(!one('#immerse').hidden&&new URL(location.href).searchParams.get('view')==='3
 new ResizeObserver(()=>{if(current>=0)track.scrollLeft=current*track.clientWidth;railStatus();redraw()}).observe(one('.visual'));
 new ResizeObserver(redraw).observe(pano);
 
+
+// Keep spherical controls on browsers without a WebGL context. The single full-size
+// draw after a drag uses bilinear samples and wraps left-to-right at the meridian.
+function softwareView(){
+ const ctx=pano.getContext('2d',{alpha:false})
+ if(!ctx)return null
+ let map=null,sw=0,sh=0,settle=0,buf=null
+ function release(){clearTimeout(settle);map=null;buf=null}
+ function paint(full){
+    if(!map||!ready||pano.hidden||!zoom.open||document.hidden)return
+    const cw=pano.clientWidth,ch=pano.clientHeight
+    if(!cw||!ch)return
+    const scale=Math.min(devicePixelRatio||1,Math.sqrt((full?1600000:126000)/(cw*ch)))
+    const w=Math.round(cw*scale),h=Math.round(ch*scale),f=h*.5/Math.tan(rot.fov*Math.PI/360)
+    if(!buf||buf.width!==w||buf.height!==h){
+      pano.width=w;pano.height=h;buf=ctx.createImageData(w,h)
+    }
+    const dst=buf.data,half=.5+rot.yaw/(2*Math.PI),tr=1/(2*Math.PI),sv=sh/Math.PI
+    const a=Math.cos(rot.pitch),b=Math.sin(rot.pitch)
+    for(let y=0,p=0;y<h;y++){
+      const dy=(h-1)*.5-y,high=dy*a+f*b,ahead=f*a-dy*b,depth=ahead*ahead
+      for(let x=0;x<w;x++,p+=4){
+       const dx=x-(w-1)*.5
+       let s=half+Math.atan2(dx,ahead)*tr
+       const u=(s-Math.floor(s))*sw-.5
+       const v=Math.max(0,Math.min(sh-1,sh*.5-.5-sv*Math.atan2(high,Math.sqrt(dx*dx+depth))))
+       const x0=Math.floor(u),y0=Math.floor(v),kx=x0<0?sw-1:x0
+       const i0=4*(y0*sw+kx),i1=kx===sw-1?i0-4*(sw-1):i0+4
+       const j=y0===sh-1?0:4*sw,tx=u-x0,ty=v-y0
+       for(let k=0;k<3;k++){
+        const a0=map[i0+k]*(1-tx)+map[i1+k]*tx,a1=map[i0+k+j]*(1-tx)+map[i1+k+j]*tx
+        dst[p+k]=a0+(a1-a0)*ty
+       }
+       dst[p+3]=255
+      }
+    }
+    ctx.putImageData(buf,0,0)
+ }
+ return {
+    load(src){
+      release()
+      const img=document.createElement('canvas')
+      img.width=sw=Math.min(src.naturalWidth,navigator.deviceMemory<=3?2560:4096);img.height=sh=sw/2
+      const q=img.getContext('2d',{alpha:false,willReadFrequently:true})
+      q.imageSmoothingQuality='high'
+      q.drawImage(src,0,0,sw,sh);map=q.getImageData(0,0,sw,sh).data
+      img.width=img.height=1
+    },
+    draw(){clearTimeout(settle);paint(false);settle=setTimeout(()=>paint(true),150)},
+    release
+ }
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)redraw()})
 </script></body></html>
