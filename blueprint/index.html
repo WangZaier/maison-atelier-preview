@@ -264,6 +264,68 @@ dialog:modal::backdrop{overflow:hidden;overscroll-behavior:contain}
 #saveBook{display:inline-flex;gap:5px;align-items:center;min-height:40px}
 #mapdialog .d-footer{gap:8px;flex-wrap:wrap}
 @media(max-width:369px){#mapdialog .d-footer{font-size:12px;gap:6px;padding-inline:10px}#mapdialog .docLink{font-size:12px}}
+
+.photoTools #freeWalk{min-height:44px;pointer-events:auto;text-decoration:none;background:#fffaf1ef;color:#1f3b34;font-weight:600;border-radius:25px;box-shadow:0 2px 12px #1b282324;border:1px solid #fff9}
+.photoTools #freeWalk:hover{background:#fff}
+.photoTools #freeWalk:focus-visible,#openWalk:focus-visible{outline:3px solid #f2a34b;outline-offset:3px}
+#openWalk{min-height:44px;padding:0 8px;margin-right:15px;white-space:nowrap}
+#openWalk:hover{color:#fff4ce}
+#openWalk svg{flex:none}
+@media(max-width:640px){
+ .photoTools .pp{gap:4px;letter-spacing:normal;padding-inline:10px}
+ .photoTools .open{flex:none}
+ .photoTools #switchTime{justify-content:center}
+ #openWalk{margin-right:4px}
+}
+@media(max-width:455px){
+ .photoTools{gap:6px;left:9px;right:9px}
+ .photoTools .pp{font-size:13px;min-height:40px!important;white-space:nowrap}
+ .photoTools .pp svg{width:18px;height:18px}
+ .photoTools #immerse{padding-inline:10px}
+ #openWalk{padding:0 5px;margin-right:2px}
+ #openWalk span{display:none}
+ #openWalk{width:42px;justify-content:center}
+}
+@media(max-width:380px){
+ .photoTools .pp{padding-inline:8px}.photoTools #immerse svg{display:none}
+}
+@media(max-width:336px){
+ .photoTools{gap:4px;left:7px;right:7px}
+ #switchTime svg{display:none!important}
+ .photoTools #freeWalk{gap:2px}
+}
+@media(max-width:310px){
+ .photoTools #freeWalk svg{display:none}
+ .photoTools #freeWalk,.photoTools #switchTime,.photoTools #immerse{padding-inline:6px}
+}
+@media(pointer:coarse){.photoTools .pp{min-height:44px!important}}
+
+@media(max-height:540px) and (orientation:landscape){
+ .shell{display:flex;flex-direction:column;height:auto;max-width:none;min-height:100svh;--edge:clamp(10px,1.5vw,15px)}
+ .shell>.top{height:54px;min-height:54px;flex:none}
+ .shell .hero{height:calc(100svh - 66px);min-height:202px;grid-template-columns:minmax(0,1fr) min(34vw,315px);grid-template-rows:minmax(0,1fr);flex:none;display:grid}
+ .shell .hero .visual{height:100%;min-height:0;aspect-ratio:auto;max-height:none}
+ .shell .hero .side{overflow:auto;min-height:0;height:100%;padding:10px 14px}
+ .shell .hero .photoTools{left:9px;right:9px;bottom:9px;gap:5px}
+ .hero .photoTools .pp{font-size:13px;padding-inline:9px;gap:5px}
+ .hero .photoTools .pp svg{width:18px;height:18px}
+ .hero .photoTools .open{width:44px}
+ .shell .hero h1{font-size:22px}
+ .shell .hero #desc{font-size:13px;line-height:1.55}
+ .shell .hero .sidefoot{flex-wrap:nowrap;gap:6px}
+ .sidefoot .inline{white-space:nowrap}
+ .stripOuter{flex:none}
+}
+@media(max-width:571px) and (max-height:540px) and (orientation:landscape){
+ .hero .photoTools #immerse svg{display:none}
+ .hero .photoTools .pp{padding-inline:7px}
+ .hero .photoTools #switchTime svg{display:none!important}
+ .sidefoot .inline svg{display:none}
+}
+@media(max-width:471px) and (max-height:540px) and (orientation:landscape){
+ .shell .hero{display:flex;height:auto}
+ .shell .hero .visual{height:calc(100svh - 64px);min-height:195px}
+}
 </style></head>
 <body><a class="skip" href="#active">跳到当前空间</a>
 <div class="shell">
@@ -280,7 +342,7 @@ dialog:modal::backdrop{overflow:hidden;overscroll-behavior:contain}
  <div class="track" id="track" tabindex="0" aria-label="左右滑动或按方向键换图">
   <figure class="frame" id="shot0" role="group" aria-roledescription="幻灯片" aria-label="第 1 张，共 24 张"><img src="assets/daylight.webp" width="1920" height="1440" alt="客厅全景。浅色沙发沿平面图右侧墙面摆放。客厅与生活阳台用圆角黑套衔接，暖橡木色人字拼木纹砖连续铺过门洞。" draggable="false" fetchpriority="high"></figure><figure class="frame" id="shot1" role="group" aria-roledescription="幻灯片" aria-label="第 2 张，共 24 张"><img src="assets/doorway.webp" width="1920" height="1440" alt="沙发背景。正中留一块宽画框，两边用窄线框收住黄铜壁灯。下半墙做分层横线，用哑黑踢脚线压住底边。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot2" role="group" aria-roledescription="幻灯片" aria-label="第 3 张，共 24 张"><img src="assets/ceiling.webp" width="1920" height="1440" alt="客厅吊顶。回字边吊向上藏光，沿边用小尺度虎头线和连续细线收口。中央花盘配枝形吊灯，省去密排的钢琴键造型。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot3" role="group" aria-roledescription="幻灯片" aria-label="第 4 张，共 24 张"><img src="assets/portal.webp" width="1920" height="1440" alt="阳台门洞。两侧直线在顶部转成圆角，保留开阔的中段。窄黑套与黑色房门呼应，颜色和弧度均可再定。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot4" role="group" aria-roledescription="幻灯片" aria-label="第 5 张，共 24 张"><img src="assets/dining.webp" width="1920" height="1440" alt="餐桌背景。按源图把长桌靠在墙边，保留三个座位。墙面用细线和卷叶角花围住一对小画，旁边接黑框玻璃移门。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot5" role="group" aria-roledescription="幻灯片" aria-label="第 6 张，共 24 张"><img src="assets/sideboard.webp" width="1920" height="1440" alt="餐边柜。靠入户门一侧设置低柜和上柜，中间留出台面。源图中的电箱保留在这段墙上，箱盖和检修空间还要现场核实。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot6" role="group" aria-roledescription="幻灯片" aria-label="第 7 张，共 24 张"><img src="assets/entry.webp" width="1920" height="1440" alt="玄关与客厅。从入户门转向客厅，先看到雾蓝抽屉、黑色拱框和奶油白柜门。隔断尽头留出通向起居区的开口。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot7" role="group" aria-roledescription="幻灯片" aria-label="第 8 张，共 24 张"><img src="assets/cabinet.webp" width="1920" height="1440" alt="入户柜正面。入户侧分两格，一格是拱龛、长虹玻璃与三抽，另一格为通高柜。柜身平面按 300 mm 深试排，另留 100 mm 作背衬。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot8" role="group" aria-roledescription="幻灯片" aria-label="第 9 张，共 24 张"><img src="assets/back.webp" width="1920" height="1440" alt="隔断背面。客厅一侧用护墙线条和花卉画收面。模型中单独预留通长、通高的实基层，材料、连接和承载仍由现场与柜厂复核。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot9" role="group" aria-roledescription="幻灯片" aria-label="第 10 张，共 24 张"><img src="assets/console.webp" width="1920" height="1440" alt="过道端景。书房门外保留浅弧端景，半圆窄桌上摆放陶瓶，灯光落在静物画上。黑色门扇用弧形线脚和黄铜执手收口。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot10" role="group" aria-roledescription="幻灯片" aria-label="第 11 张，共 24 张"><img src="assets/master.webp" width="1920" height="1440" alt="主卧全景。床头靠图纸左侧的实墙。黑色弧形床头和烛台式吊灯相呼应，花纹织物、壁灯与小画把色调放柔。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot11" role="group" aria-roledescription="幻灯片" aria-label="第 12 张，共 24 张"><img src="assets/bedlight.webp" width="1920" height="1440" alt="主卧吊顶。衣柜上方补齐封板，四周以虎头线勾边，中央保留完整平顶与浅浮雕花盘。柜顶和窗帘盒标高还需结合梁位。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot12" role="group" aria-roledescription="幻灯片" aria-label="第 13 张，共 24 张"><img src="assets/reading.webp" width="1920" height="1440" alt="休闲阳台。在主卧门洞外保留一把木扶手椅和小圆几，靠另一侧布置绿植和储物柜。窗台与防护栏杆高度按方案预设。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot13" role="group" aria-roledescription="幻灯片" aria-label="第 14 张，共 24 张"><img src="assets/bath.webp" width="1920" height="1440" alt="卫浴与壁龛。浅底花枝砖和米白墙砖之间嵌一道黑腰线，壁龛留在浴缸侧面。浴缸位置沿用原图的暂定方案。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot14" role="group" aria-roledescription="幻灯片" aria-label="第 15 张，共 24 张"><img src="assets/shower.webp" width="1920" height="1440" alt="淋浴区。淋浴区设黑框玻璃隔断，搭配银色花洒和深色百叶。四瓣黑色嵌花落在地砖交缝处。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot15" role="group" aria-roledescription="幻灯片" aria-label="第 16 张，共 24 张"><img src="assets/vanity.webp" width="1920" height="1440" alt="独立干区。洗手台独立设在卫浴门外。镜框和龙头选暖铜色，深色竖纹柜门与两侧壁灯呼应玄关。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot16" role="group" aria-roledescription="幻灯片" aria-label="第 17 张，共 24 张"><img src="assets/kitchen.webp" width="1920" height="1440" alt="厨房操作台。窗下布置水槽，灶台转到侧墙，冰箱靠餐厅一侧。三联动移门以闭合状态展示，轨道和开启净宽待现场深化。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot17" role="group" aria-roledescription="幻灯片" aria-label="第 18 张，共 24 张"><img src="assets/study.webp" width="1920" height="1440" alt="双人书房。双人书桌沿左墙并排布置，侧边保留飘窗。书架下预留灯带，对面布置通高衣柜。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot18" role="group" aria-roledescription="幻灯片" aria-label="第 19 张，共 24 张"><img src="assets/guest.webp" width="1920" height="1440" alt="次卧。次卧床头与书桌靠平面图右墙，衣柜转到门侧。浅橄榄色和米白色与客厅呼应，窗外保留空调机位。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot19" role="group" aria-roledescription="幻灯片" aria-label="第 20 张，共 24 张"><img src="assets/laundry.webp" width="1920" height="1440" alt="生活阳台。洗衣机和水槽位于阳台尽端，对侧布置储物柜。窗台与家政台的高度关系需按实际窗扇和设备复核。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot20" role="group" aria-roledescription="幻灯片" aria-label="第 21 张，共 24 张"><img src="assets/library.webp" width="1920" height="1440" alt="整墙收纳。两侧高柜之间留出电视位，木色开放格穿插在奶白柜门之间，底部接一排低柜。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot21" role="group" aria-roledescription="幻灯片" aria-label="第 22 张，共 24 张"><img src="assets/chairs.webp" width="1920" height="1440" alt="餐桌细部。藤编靠背与花布椅面围着长桌。双柱底座让开座位，浅色石材面沿桌边倒圆。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot22" role="group" aria-roledescription="幻灯片" aria-label="第 23 张，共 24 张"><img src="assets/linen.webp" width="1920" height="1440" alt="主卧织物。黑灰花枝印在亚麻色床品上。浅色床尾毯沿床侧垂落，露出床框和两旁的边几。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot23" role="group" aria-roledescription="幻灯片" aria-label="第 24 张，共 24 张"><img src="assets/roses.webp" width="1920" height="1440" alt="玄关拱龛。拱形黑框嵌在灰蓝抽屉上方。竖纹玻璃藏住背面基层，龛内的小射灯照亮花器和石材台面。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure>
  </div>
- <div class="photoTools"><button type="button" class="pp" id="immerse"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10" ry="5"/><path d="M2 12V7c0-2.5 4.5-4.5 10-4.5S22 4.5 22 7v5M2 12v4.5c0 2.2 3.2 4 7.5 4.5M22 12v4.5c0 2.3-3.1 4.1-7.5 4.5M9 14l3 3-3 3"/></svg>360° 环视</button><button class="pp" type="button" id="switchTime" aria-label="切换到晚景"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13.3A9 9 0 0 1 10.7 3a9.25 9.25 0 1 0 10.3 10.3Z"/></svg><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2m0-16-2 2M6 18l-2 2"/></svg><span>晚景</span></button><button type="button" class="open" id="expand" aria-label="放大当前图片"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></div>
+ <div class="photoTools"><a href="walk/index.html" class="pp" id="freeWalk" data-walk><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="4.1" r="2"/><path d="m5 13 2-4 4.6-1.2 3.1 4.6 4.4 1.9M12 8l-2 6.4L6 21m4.6-7.8 4.8 3.1L17 22"/></svg><span>自由漫游</span></a><button type="button" class="pp" id="immerse"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10" ry="5"/><path d="M2 12V7c0-2.5 4.5-4.5 10-4.5S22 4.5 22 7v5M2 12v4.5c0 2.2 3.2 4 7.5 4.5M22 12v4.5c0 2.3-3.1 4.1-7.5 4.5M9 14l3 3-3 3"/></svg>360° 环视</button><button class="pp" type="button" id="switchTime" aria-label="切换到晚景"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13.3A9 9 0 0 1 10.7 3a9.25 9.25 0 1 0 10.3 10.3Z"/></svg><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2m0-16-2 2M6 18l-2 2"/></svg><span>晚景</span></button><button type="button" class="open" id="expand" aria-label="放大当前图片"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></div>
 </section>
 <aside class="side" aria-label="当前空间的设计说明">
  <div class="counter"><div class="position"><b id="num">01</b><i>/</i>24</div><div class="row"><button type="button" class="step" data-step="-1" aria-label="上一张"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m10 5-7 7 7 7M3 12h18"/></svg></button><button type="button" class="step" data-step="1" aria-label="下一张"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l7 7-7 7M21 12H3"/></svg></button></div></div>
@@ -303,7 +365,7 @@ dialog:modal::backdrop{overflow:hidden;overscroll-behavior:contain}
  <div class="d-footer"><a href="../index.html" class="docLink" rel="noopener" target="_blank">三维设计器 ↗</a><a id="saveBook" class="docLink" href="maison.pdf" download="法式居所-日夜对照图册.pdf" aria-label="下载日夜对照图册 PDF，28 页，约 9 MB"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v5h16v-5m-8-12v12m-5-5 5 5 5-5"/></svg>图册 PDF</a><button class="docLink" data-sheet="entry" type="button">入户柜剖面</button></div>
 </dialog>
 <dialog id="sheetdialog" aria-labelledby="sheetTitle"><div class="top2"><h2 id="sheetTitle">尺寸平面</h2><div class="row"><a id="saveSheet" download="图纸.svg" class="inline"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v5h16v-5m-8-12v12m-5-5 5 5 5-5"/></svg>保存图纸</a><button type="button" class="x" data-close aria-label="关闭" autofocus><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div><div class="content"><img id="drawing" alt=""></div><div class="d-footer"><span>示意尺寸以毫米计，现场复尺后再定施工做法。</span><button class="docLink" id="switchSheet" type="button">查看剖面</button></div></dialog>
-<dialog id="zoomdialog" aria-labelledby="photoTitle"><div class="top2"><h2 id="photoTitle"></h2><div class="row"><a class="inline" id="save" download="效果图.webp"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v5h16v-5m-8-12v12m-5-5 5 5 5-5"/></svg>保存图片</a><button type="button" class="x" data-close aria-label="关闭" autofocus><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
+<dialog id="zoomdialog" aria-labelledby="photoTitle"><div class="top2"><h2 id="photoTitle"></h2><div class="row"><a class="inline" data-walk id="openWalk" href="walk/index.html" aria-label="自由漫游"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="4.1" r="2"/><path d="m5 13 2-4 4.6-1.2 3.1 4.6 4.4 1.9M12 8l-2 6.4L6 21m4.6-7.8 4.8 3.1L17 22"/></svg><span>自由漫游</span></a><a class="inline" id="save" download="效果图.webp"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v5h16v-5m-8-12v12m-5-5 5 5 5-5"/></svg>保存图片</a><button type="button" class="x" data-close aria-label="关闭" autofocus><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
  <div class="content"><div id="stillBox" tabindex="-1" role="region" aria-label="原图，查看原尺寸时可用方向键平移"><img id="enlarge" alt="" draggable="false"></div><canvas id="pan" tabindex="0" aria-label="拖动或使用方向键环视，滚轮缩放" hidden></canvas><div id="ports" aria-label="通往相邻空间" role="group" hidden></div><div id="panStatus" hidden><span role="status"></span><button type="button" id="again" hidden>重新载入</button></div></div>
  <div class="d-footer"><div class="panActions" id="panTools" hidden><button type="button" class="step" id="wide" aria-label="缩小"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/></svg></button><button type="button" id="reset" class="inline"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.5 7"/></svg>复位</button><button type="button" class="step" id="tele" aria-label="放大"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></button><button type="button" class="inline navigator" id="pins" aria-pressed="true" aria-controls="ports" title="显示或隐藏空间导航"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-7.8 7-13a7 7 0 1 0-14 0c0 5.2 7 13 7 13Z"/><circle cx="12" cy="9" r="2.5"/></svg>导航</button><button type="button" class="inline" id="vrLight">晚景</button><select id="space" aria-label="切换环视空间"><option value="0">客厅</option><option value="4">餐厅</option><option value="6">玄关</option><option value="9">过道</option><option value="10">主卧</option><option value="12">休闲阳台</option><option value="13">卫生间</option><option value="15">干区</option><option value="16">厨房</option><option value="17">书房</option><option value="18">次卧</option><option value="19">生活阳台</option></select></div>
  <div class="panActions" id="bigTools"><button type="button" class="step" data-big="-1" aria-label="上一张"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m10 5-7 7 7 7M3 12h18"/></svg></button><span id="bigNumber"></span><button type="button" class="step" data-big="1" aria-label="下一张"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l7 7-7 7M21 12H3"/></svg></button><button type="button" id="actual" aria-pressed="false" aria-controls="stillBox" title="原尺寸查看材质，拖动图片或使用方向键平移">原尺寸</button><button type="button" id="photoLight">晚景</button></div></div>
@@ -326,10 +388,15 @@ const pathVR=k=>panos[k].replace(/\.jpg$/,suffix()+'.jpg');
 const labelTime=()=>dusk?'晚景':'日景';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),num=n=>String(n).padStart(2,'0');
 const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';
+function walkLink(){
+ const id=Math.max(current,0);
+ const target='walk/index.html?room='+shots[id].room+'&from='+num(id+1)+(dusk?'&time=dusk':'');
+ for(const el of all('[data-walk]'))el.href=target;
+}
 function showInfo(i,silent=false){
  if(current===i)return;
  if(current>=0)film[current].querySelector('img').fetchPriority='low';
- current=i;const d=shots[i],sel=film[i].querySelector('img');sel.loading='eager';sel.fetchPriority='high';
+ current=i;walkLink();const d=shots[i],sel=film[i].querySelector('img');sel.loading='eager';sel.fetchPriority='high';
  one('#previous').href='../tour.html#'+num(([3,4,10,7][i-20]??i)+1);
  if(!silent&&location.hash!=='#'+num(i+1))try{history.replaceState(null,'','#'+num(i+1))}catch{}
  one('#num').textContent=num(i+1);one('#title').textContent=d.name;one('#desc').textContent=d.copy;one('#measure').textContent=d.dim;one('#basis').textContent=d.basis;
@@ -600,7 +667,7 @@ one('.skip').addEventListener('click',e=>{e.preventDefault();one('#active').focu
 // Keep daylight and twilight paired at the same numbered camera, including deep links.
 function setLight(want){
  if(!light)return;
- dusk=want;
+ dusk=want;walkLink();
  document.documentElement.dataset.time=dusk?'dusk':'day';
  light.querySelector('span').textContent=dusk?'日景':'晚景';
  light.setAttribute('aria-label',dusk?'切换到日景':'切换到晚景');
