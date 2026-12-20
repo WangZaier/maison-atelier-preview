@@ -1,0 +1,19 @@
+# 法式居所 · Blueprint
+
+[打开图册](./index.html) · [俯视图](./plan.jpg) · [鸟瞰图](./doll.jpg) · [尺寸平面](./plan.svg) · [玄关柜立面与剖面](./entry.svg) · [上一版](../tour.html)
+
+这套住宅按勾选的平面布置图建模。图册给出 24 个视角。点击房间名称选景，点击大图可看原幅并保存。每张原幅 3000 × 2250。
+
+## 尺寸与边界
+
+横向总轴距 11,300 mm，图左边轴线进深 12,100 mm，图右边 11,500 mm。客厅和主卧通往阳台的图面洞宽分别为 2,660 和 3,220 mm。转角半径暂取 286 mm，黑色套板和门洞净高待定。
+
+层高按 2,800 mm 演示。入户隔断总宽 1,600 mm、总深 400 mm，暂分为 300 mm 柜身与 100 mm 背面基层。挂柜的基层材料、荷载与锚固方式须现场复核。浴缸、墙砖排版、照明和窗外景观均为设计示意。
+
+## 素材
+
+住宅以 [Blueprint](https://github.com/Nyxera0x/blueprint) 的 Blender 建模工具与 Cycles 渲染。附 [工具许可](./Blueprint-LICENSE.txt)。图册沿用 [house-plan-designer](https://github.com/ZWD11/house-plan-designer) 项目的平面数据和上一版选景方式。[设计器许可](../HOUSE-PLAN-DESIGNER-LICENSE.txt)。
+
+环境、材质与家具取自 Poly Haven 的 CC0 库，包括 [Chandelier 01](https://polyhaven.com/a/Chandelier_01)、[Chandelier 03](https://polyhaven.com/a/Chandelier_03)、[american walnut veneer](https://polyhaven.com/a/american_walnut_veneer)、[antique ceramic vase 01](https://polyhaven.com/a/antique_ceramic_vase_01)、[brass pan 01](https://polyhaven.com/a/brass_pan_01)、[cotton jersey](https://polyhaven.com/a/cotton_jersey)、[croissant](https://polyhaven.com/a/croissant)、[curly teddy natural](https://polyhaven.com/a/curly_teddy_natural)、[exterior aircon unit](https://polyhaven.com/a/exterior_aircon_unit)、[kloofendal 48d partly cloudy puresky](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky)、[lemon](https://polyhaven.com/a/lemon)、[modern arm chair 01](https://polyhaven.com/a/modern_arm_chair_01)、[oak veneer 01](https://polyhaven.com/a/oak_veneer_01)、[poly wool herringbone](https://polyhaven.com/a/poly_wool_herringbone)、[potted plant 01](https://polyhaven.com/a/potted_plant_01)、[potted plant 02](https://polyhaven.com/a/potted_plant_02)、[potted plant 04](https://polyhaven.com/a/potted_plant_04)、[rough linen](https://polyhaven.com/a/rough_linen)、[treetop balcony](https://polyhaven.com/a/treetop_balcony)、[velour velvet](https://polyhaven.com/a/velour_velvet)、[waffle pique cotton](https://polyhaven.com/a/waffle_pique_cotton)、[white marble](https://polyhaven.com/a/white_marble)、[white oak veneer](https://polyhaven.com/a/white_oak_veneer)。
+
+画芯来自大都会艺术博物馆开放馆藏 [436534](https://www.metmuseum.org/art/collection/search/436534)、[437995](https://www.metmuseum.org/art/collection/search/437995)、[435988](https://www.metmuseum.org/art/collection/search/435988)、[438031](https://www.metmuseum.org/art/collection/search/438031)、[436293](https://www.metmuseum.org/art/collection/search/436293)、[436292](https://www.metmuseum.org/art/collection/search/436292)。
