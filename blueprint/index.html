@@ -214,6 +214,21 @@ dialog:modal::backdrop{overflow:hidden;overscroll-behavior:contain}
 }
 @media(max-width:320px){.nom{font-size:16px}.tools .inline{font-size:12px}.top .tools{gap:9px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+#zoomdialog .content{position:relative}
+#ports{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#ports button{position:absolute;top:0;left:0;min-height:42px;display:flex;gap:7px;align-items:center;padding:5px 13px 5px 9px;color:#fff;font-size:14px;font-weight:500;letter-spacing:.04em;background:#15271edf;border:1px solid #ffffffbd;box-shadow:0 3px 13px #151d1538;border-radius:26px;backdrop-filter:blur(6px);pointer-events:auto;white-space:nowrap}
+#ports button::before{content:"";width:17px;height:17px;background:#fbfaf2;clip-path:polygon(7% 69%,52% 24%,97% 69%,85% 81%,52% 47%,19% 81%)}
+#ports button:hover{background:#8c4f32}
+#pins,#vrLight{padding:0 10px;border:1px solid #ffffff80;border-radius:5px;min-height:40px;color:inherit}
+#pins[aria-pressed=true]{background:#f9f4e6;color:#203029}
+#space{margin-left:0}
+@media(max-width:520px){#zoomdialog #panTools{gap:7px;justify-content:center;width:100%}#panTools .step{height:38px;width:38px}#pins{gap:4px}#pins,#vrLight{padding:0 9px}#panTools #space{min-width:74px;max-width:101px;width:24vw}#zoomdialog .d-footer{padding-inline:6px}}
+@media(max-width:390px){#pins svg{display:none}#panTools .step{width:34px;height:36px}#pins,#vrLight{padding-inline:6px}#zoomdialog #panTools{gap:5px}#panTools #space{font-size:12px}}
+
+#panStatus{position:absolute;inset:0;background:#202823;color:#fffaf0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px}
+#again{padding:10px 19px;border:1px solid currentColor;border-radius:4px}
+#again:hover{color:#ffe3b0}
 </style></head>
 <body><a class="skip" href="#active">跳到当前空间</a>
 <div class="shell">
@@ -230,7 +245,7 @@ dialog:modal::backdrop{overflow:hidden;overscroll-behavior:contain}
  <div class="track" id="track" tabindex="0" aria-label="左右滑动或按方向键换图">
   <figure class="frame" id="shot0" role="group" aria-roledescription="幻灯片" aria-label="第 1 张，共 24 张"><img src="assets/daylight.webp" width="1920" height="1440" alt="客厅全景。浅色沙发沿平面图右侧墙面摆放。客厅与生活阳台用圆角黑套衔接，暖橡木色人字拼木纹砖连续铺过门洞。" draggable="false" fetchpriority="high"></figure><figure class="frame" id="shot1" role="group" aria-roledescription="幻灯片" aria-label="第 2 张，共 24 张"><img src="assets/doorway.webp" width="1920" height="1440" alt="沙发背景。正中留一块宽画框，两边用窄线框收住黄铜壁灯。下半墙做分层横线，用哑黑踢脚线压住底边。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot2" role="group" aria-roledescription="幻灯片" aria-label="第 3 张，共 24 张"><img src="assets/ceiling.webp" width="1920" height="1440" alt="客厅吊顶。回字边吊向上藏光，沿边用小尺度虎头线和连续细线收口。中央花盘配枝形吊灯，省去密排的钢琴键造型。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot3" role="group" aria-roledescription="幻灯片" aria-label="第 4 张，共 24 张"><img src="assets/portal.webp" width="1920" height="1440" alt="阳台门洞。两侧直线在顶部转成圆角，保留开阔的中段。窄黑套与黑色房门呼应，颜色和弧度均可再定。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot4" role="group" aria-roledescription="幻灯片" aria-label="第 5 张，共 24 张"><img src="assets/dining.webp" width="1920" height="1440" alt="餐桌背景。按源图把长桌靠在墙边，保留三个座位。墙面用细线和卷叶角花围住一对小画，旁边接黑框玻璃移门。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot5" role="group" aria-roledescription="幻灯片" aria-label="第 6 张，共 24 张"><img src="assets/sideboard.webp" width="1920" height="1440" alt="餐边柜。靠入户门一侧设置低柜和上柜，中间留出台面。源图中的电箱保留在这段墙上，箱盖和检修空间还要现场核实。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot6" role="group" aria-roledescription="幻灯片" aria-label="第 7 张，共 24 张"><img src="assets/entry.webp" width="1920" height="1440" alt="玄关与客厅。从入户门转向客厅，先看到雾蓝抽屉、黑色拱框和奶油白柜门。隔断尽头留出通向起居区的开口。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot7" role="group" aria-roledescription="幻灯片" aria-label="第 8 张，共 24 张"><img src="assets/cabinet.webp" width="1920" height="1440" alt="入户柜正面。入户侧分两格，一格是拱龛、长虹玻璃与三抽，另一格为通高柜。柜身平面按 300 mm 深试排，另留 100 mm 作背衬。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot8" role="group" aria-roledescription="幻灯片" aria-label="第 9 张，共 24 张"><img src="assets/back.webp" width="1920" height="1440" alt="隔断背面。客厅一侧用护墙线条和花卉画收面。模型中单独预留通长、通高的实基层，材料、连接和承载仍由现场与柜厂复核。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot9" role="group" aria-roledescription="幻灯片" aria-label="第 10 张，共 24 张"><img src="assets/console.webp" width="1920" height="1440" alt="过道端景。书房门外保留浅弧端景，半圆窄桌上摆放陶瓶，灯光落在静物画上。黑色门扇用弧形线脚和黄铜执手收口。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot10" role="group" aria-roledescription="幻灯片" aria-label="第 11 张，共 24 张"><img src="assets/master.webp" width="1920" height="1440" alt="主卧全景。床头靠图纸左侧的实墙。黑色弧形床头和烛台式吊灯相呼应，花纹织物、壁灯与小画把色调放柔。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot11" role="group" aria-roledescription="幻灯片" aria-label="第 12 张，共 24 张"><img src="assets/bedlight.webp" width="1920" height="1440" alt="主卧吊顶。衣柜上方补齐封板，四周以虎头线勾边，中央保留完整平顶与浅浮雕花盘。柜顶和窗帘盒标高还需结合梁位。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot12" role="group" aria-roledescription="幻灯片" aria-label="第 13 张，共 24 张"><img src="assets/reading.webp" width="1920" height="1440" alt="休闲阳台。在主卧门洞外保留一把木扶手椅和小圆几，靠另一侧布置绿植和储物柜。窗台与防护栏杆高度按方案预设。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot13" role="group" aria-roledescription="幻灯片" aria-label="第 14 张，共 24 张"><img src="assets/bath.webp" width="1920" height="1440" alt="卫浴与壁龛。浅底花枝砖和米白墙砖之间嵌一道黑腰线，壁龛留在浴缸侧面。浴缸位置沿用原图的暂定方案。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot14" role="group" aria-roledescription="幻灯片" aria-label="第 15 张，共 24 张"><img src="assets/shower.webp" width="1920" height="1440" alt="淋浴区。淋浴区设黑框玻璃隔断，搭配银色花洒和深色百叶。四瓣黑色嵌花落在地砖交缝处。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot15" role="group" aria-roledescription="幻灯片" aria-label="第 16 张，共 24 张"><img src="assets/vanity.webp" width="1920" height="1440" alt="独立干区。洗手台独立设在卫浴门外。镜框和龙头选暖铜色，深色竖纹柜门与两侧壁灯呼应玄关。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot16" role="group" aria-roledescription="幻灯片" aria-label="第 17 张，共 24 张"><img src="assets/kitchen.webp" width="1920" height="1440" alt="厨房操作台。窗下布置水槽，灶台转到侧墙，冰箱靠餐厅一侧。三联动移门以闭合状态展示，轨道和开启净宽待现场深化。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot17" role="group" aria-roledescription="幻灯片" aria-label="第 18 张，共 24 张"><img src="assets/study.webp" width="1920" height="1440" alt="双人书房。双人书桌沿左墙并排布置，侧边保留飘窗。书架下预留灯带，对面布置通高衣柜。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot18" role="group" aria-roledescription="幻灯片" aria-label="第 19 张，共 24 张"><img src="assets/guest.webp" width="1920" height="1440" alt="次卧。次卧床头与书桌靠平面图右墙，衣柜转到门侧。浅橄榄色和米白色与客厅呼应，窗外保留空调机位。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot19" role="group" aria-roledescription="幻灯片" aria-label="第 20 张，共 24 张"><img src="assets/laundry.webp" width="1920" height="1440" alt="生活阳台。洗衣机和水槽位于阳台尽端，对侧布置储物柜。窗台与家政台的高度关系需按实际窗扇和设备复核。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot20" role="group" aria-roledescription="幻灯片" aria-label="第 21 张，共 24 张"><img src="assets/library.webp" width="1920" height="1440" alt="整墙收纳。两侧高柜之间留出电视位，木色开放格穿插在奶白柜门之间，底部接一排低柜。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot21" role="group" aria-roledescription="幻灯片" aria-label="第 22 张，共 24 张"><img src="assets/chairs.webp" width="1920" height="1440" alt="餐桌细部。藤编靠背与花布椅面围着长桌。双柱底座让开座位，浅色石材面沿桌边倒圆。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot22" role="group" aria-roledescription="幻灯片" aria-label="第 23 张，共 24 张"><img src="assets/linen.webp" width="1920" height="1440" alt="主卧织物。黑灰花枝印在亚麻色床品上。浅色床尾毯沿床侧垂落，露出床框和两旁的边几。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure><figure class="frame" id="shot23" role="group" aria-roledescription="幻灯片" aria-label="第 24 张，共 24 张"><img src="assets/roses.webp" width="1920" height="1440" alt="玄关拱龛。拱形黑框嵌在灰蓝抽屉上方。竖纹玻璃藏住背面基层，龛内的小射灯照亮花器和石材台面。" draggable="false" loading="lazy" decoding="async" fetchpriority="low"></figure>
  </div>
- <div class="photoTools"><button type="button" class="pp" id="immerse" hidden><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10" ry="5"/><path d="M2 12V7c0-2.5 4.5-4.5 10-4.5S22 4.5 22 7v5M2 12v4.5c0 2.2 3.2 4 7.5 4.5M22 12v4.5c0 2.3-3.1 4.1-7.5 4.5M9 14l3 3-3 3"/></svg>360° 环视</button><button type="button" class="open" id="expand" aria-label="放大当前图片"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></div>
+ <div class="photoTools"><button type="button" class="pp" id="immerse"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10" ry="5"/><path d="M2 12V7c0-2.5 4.5-4.5 10-4.5S22 4.5 22 7v5M2 12v4.5c0 2.2 3.2 4 7.5 4.5M22 12v4.5c0 2.3-3.1 4.1-7.5 4.5M9 14l3 3-3 3"/></svg>360° 环视</button><button type="button" class="open" id="expand" aria-label="放大当前图片"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></div>
 </section>
 <aside class="side" aria-label="当前空间的设计说明">
  <div class="counter"><div class="position"><b id="num">01</b><i>/</i>24</div><div class="row"><button type="button" class="step" data-step="-1" aria-label="上一张"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m10 5-7 7 7 7M3 12h18"/></svg></button><button type="button" class="step" data-step="1" aria-label="下一张"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l7 7-7 7M21 12H3"/></svg></button></div></div>
@@ -254,8 +269,8 @@ dialog:modal::backdrop{overflow:hidden;overscroll-behavior:contain}
 </dialog>
 <dialog id="sheetdialog" aria-labelledby="sheetTitle"><div class="top2"><h2 id="sheetTitle">尺寸平面</h2><div class="row"><a id="saveSheet" download="图纸.svg" class="inline"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v5h16v-5m-8-12v12m-5-5 5 5 5-5"/></svg>保存图纸</a><button type="button" class="x" data-close aria-label="关闭" autofocus><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div><div class="content"><img id="drawing" alt=""></div><div class="d-footer"><span>示意尺寸以毫米计，现场复尺后再定施工做法。</span><button class="docLink" id="switchSheet" type="button">查看剖面</button></div></dialog>
 <dialog id="zoomdialog" aria-labelledby="photoTitle"><div class="top2"><h2 id="photoTitle"></h2><div class="row"><a class="inline" id="save" download="效果图.webp"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v5h16v-5m-8-12v12m-5-5 5 5 5-5"/></svg>保存图片</a><button type="button" class="x" data-close aria-label="关闭" autofocus><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
- <div class="content"><img id="enlarge" alt=""><canvas id="pan" tabindex="0" aria-label="拖动或使用方向键环视，滚轮缩放" hidden></canvas></div>
- <div class="d-footer"><div class="panActions" id="panTools" hidden><button type="button" class="step" id="wide" aria-label="缩小"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/></svg></button><button type="button" id="reset" class="inline"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.5 7"/></svg>复位</button><button type="button" class="step" id="tele" aria-label="放大"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></button><span class="phonehide">拖动环视 · 滚轮缩放</span><select id="space" aria-label="切换环视空间"><option value="0">客厅</option><option value="4">餐厅</option><option value="6">玄关</option><option value="9">过道</option><option value="10">主卧</option><option value="12">休闲阳台</option><option value="13">卫生间</option><option value="15">干区</option><option value="16">厨房</option><option value="17">书房</option><option value="18">次卧</option><option value="19">生活阳台</option></select></div>
+ <div class="content"><img id="enlarge" alt=""><canvas id="pan" tabindex="0" aria-label="拖动或使用方向键环视，滚轮缩放" hidden></canvas><div id="ports" aria-label="通往相邻空间" role="group" hidden></div><div id="panStatus" hidden><span role="status"></span><button type="button" id="again" hidden>重新载入</button></div></div>
+ <div class="d-footer"><div class="panActions" id="panTools" hidden><button type="button" class="step" id="wide" aria-label="缩小"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/></svg></button><button type="button" id="reset" class="inline"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.5 7"/></svg>复位</button><button type="button" class="step" id="tele" aria-label="放大"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg></button><button type="button" class="inline navigator" id="pins" aria-pressed="true" aria-controls="ports" title="显示或隐藏空间导航"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-7.8 7-13a7 7 0 1 0-14 0c0 5.2 7 13 7 13Z"/><circle cx="12" cy="9" r="2.5"/></svg>导航</button><select id="space" aria-label="切换环视空间"><option value="0">客厅</option><option value="4">餐厅</option><option value="6">玄关</option><option value="9">过道</option><option value="10">主卧</option><option value="12">休闲阳台</option><option value="13">卫生间</option><option value="15">干区</option><option value="16">厨房</option><option value="17">书房</option><option value="18">次卧</option><option value="19">生活阳台</option></select></div>
  <div class="panActions" id="bigTools"><button type="button" class="step" data-big="-1" aria-label="上一张"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m10 5-7 7 7 7M3 12h18"/></svg></button><span id="bigNumber"></span><button type="button" class="step" data-big="1" aria-label="下一张"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l7 7-7 7M21 12H3"/></svg></button></div></div>
 </dialog>
 <dialog id="overhead" aria-labelledby="modelTitle" closedby="any">
@@ -265,7 +280,7 @@ dialog:modal::backdrop{overflow:hidden;overscroll-behavior:contain}
  <div class="d-footer"><div class="modes" aria-label="俯瞰视角" role="group"><button type="button" data-model="doll">斜俯视</button><button type="button" data-model="plan">正俯视</button></div><button type="button" class="docLink" data-sheet="plan">尺寸平面</button></div>
 </dialog>
 
-<script>const shots=[{"key":"daylight","label":"客厅","name":"客厅全景","room":"lounge","copy":"浅色沙发沿平面图右侧墙面摆放。客厅与生活阳台用圆角黑套衔接，暖橡木色人字拼木纹砖连续铺过门洞。","dim":"4,200 mm","basis":"客厅横向轴距","loc":[4345,6572,42.997],"turn":[0.066511,-0.08,73]},{"key":"doorway","label":"沙发墙","name":"沙发背景","room":"lounge","copy":"正中留一块宽画框，两边用窄线框收住黄铜壁灯。下半墙做分层横线，用哑黑踢脚线压住底边。","dim":"3,400 mm","basis":"次卧门边至阳台墙面","loc":[4500,10130,-27.4744],"turn":[-0.24121,-0.04,64]},{"key":"ceiling","label":"吊顶","name":"客厅吊顶","room":"lounge","copy":"回字边吊向上藏光，沿边用小尺度虎头线和连续细线收口。中央花盘配枝形吊灯，省去密排的钢琴键造型。","dim":"188 mm","basis":"边吊下沉暂定值","loc":[4510,6850,53.558],"turn":[0.459686,0.987,84]},{"key":"portal","label":"阳台门洞","name":"阳台门洞","room":"lounge","copy":"两侧直线在顶部转成圆角，保留开阔的中段。窄黑套与黑色房门呼应，颜色和弧度均可再定。","dim":"2,660 mm","basis":"生活阳台原图洞宽","loc":[5820,6200,89.8754],"turn":[0.895007,-0.015,76]},{"key":"dining","label":"餐厅","name":"餐桌背景","room":"table","copy":"按源图把长桌靠在墙边，保留三个座位。墙面用细线和卷叶角花围住一对小画，旁边接黑框玻璃移门。","dim":"1,400 × 800 mm","basis":"餐桌图面尺寸","loc":[7150,5320,-125.009],"turn":[0,-0.076,75]},{"key":"sideboard","label":"餐边柜","name":"餐边柜","room":"table","copy":"靠入户门一侧设置低柜和上柜，中间留出台面。源图中的电箱保留在这段墙上，箱盖和检修空间还要现场核实。","dim":"1,800 × 400 mm","basis":"餐边柜平面范围","loc":[5480,4940,-36.076],"turn":[1.624689,-0.082,82]},{"key":"entry","label":"入户","name":"玄关与客厅","room":"entrance","copy":"从入户门转向客厅，先看到雾蓝抽屉、黑色拱框和奶油白柜门。隔断尽头留出通向起居区的开口。","dim":"1,600 mm","basis":"入户隔断图面总宽","loc":[5990,4260,57.2445],"turn":[0.233403,-0.17,83]},{"key":"cabinet","label":"柜体正面","name":"入户柜正面","room":"entrance","copy":"入户侧分两格，一格是拱龛、长虹玻璃与三抽，另一格为通高柜。柜身平面按 300 mm 深试排，另留 100 mm 作背衬。","dim":"800 + 800 mm","basis":"入户侧两格宽度","loc":[6840,4050,87.8524],"turn":[0.043046,-0.12,81]},{"key":"back","label":"隔断背面","name":"隔断背面","room":"lounge","copy":"客厅一侧用护墙线条和花卉画收面。模型中单独预留通长、通高的实基层，材料、连接和承载仍由现场与柜厂复核。","dim":"100 mm","basis":"背面基层暂留厚度","loc":[5540,8110,-57.8581],"turn":[-1.211333,0.007,71]},{"key":"console","label":"端景","name":"过道端景","room":"vestibule","copy":"书房门外保留浅弧端景，半圆窄桌上摆放陶瓶，灯光落在静物画上。黑色门扇用弧形线脚和黄铜执手收口。","dim":"890.5 mm","basis":"书房门洞图元宽度","loc":[2660,4230,-15.66],"turn":[-0.012758,-0.08,73]},{"key":"master","label":"主卧","name":"主卧全景","room":"primary","copy":"床头靠图纸左侧的实墙。黑色弧形床头和烛台式吊灯相呼应，花纹织物、壁灯与小画把色调放柔。","dim":"3,460 × 4,560 mm","basis":"主卧模型内墙净距","loc":[3460,6590,137.0902],"turn":[0,-0.076,75]},{"key":"bedlight","label":"主卧顶面","name":"主卧吊顶","room":"primary","copy":"衣柜上方补齐封板，四周以虎头线勾边，中央保留完整平顶与浅浮雕花盘。柜顶和窗帘盒标高还需结合梁位。","dim":"148 mm","basis":"主卧边吊下沉暂定值","loc":[3180,9960,-138.2527],"turn":[-0.009921,1.038,78]},{"key":"reading","label":"休闲阳台","name":"休闲阳台","room":"loggia","copy":"在主卧门洞外保留一把木扶手椅和小圆几，靠另一侧布置绿植和储物柜。窗台与防护栏杆高度按方案预设。","dim":"3,220 mm","basis":"原图休闲阳台洞宽","loc":[1030,10554,24.8444],"turn":[2.019382,-0.27,78]},{"key":"bath","label":"卫生间","name":"卫浴与壁龛","room":"water","copy":"浅底花枝砖和米白墙砖之间嵌一道黑腰线，壁龛留在浴缸侧面。浴缸位置沿用原图的暂定方案。","dim":"1,400 × 800 mm","basis":"源图浴缸预留位","loc":[1400,3255,108.6418],"turn":[0.002378,-0.33,85]},{"key":"shower","label":"淋浴","name":"淋浴区","room":"water","copy":"淋浴区设黑框玻璃隔断，搭配银色花洒和深色百叶。四瓣黑色嵌花落在地砖交缝处。","dim":"300 × 300 mm","basis":"地砖暂定规格","loc":[1320,4570,-107.7824],"turn":[-3.906345,0.02,87]},{"key":"vanity","label":"干区","name":"独立干区","room":"wash","copy":"洗手台独立设在卫浴门外。镜框和龙头选暖铜色，深色竖纹柜门与两侧壁灯呼应玄关。","dim":"1,200 × 600 mm","basis":"洗手台图面范围","loc":[2600,3995,-93.1688],"turn":[-0.00211,-0.126,84]},{"key":"kitchen","label":"厨房","name":"厨房操作台","room":"cook","copy":"窗下布置水槽，灶台转到侧墙，冰箱靠餐厅一侧。三联动移门以闭合状态展示，轨道和开启净宽待现场深化。","dim":"2,460 mm","basis":"厨房模型内墙净宽","loc":[6946,2395,-115.5702],"turn":[0.06165,-0.25,84]},{"key":"study","label":"书房","name":"双人书房","room":"work","copy":"双人书桌沿左墙并排布置，侧边保留飘窗。书架下预留灯带，对面布置通高衣柜。","dim":"2,340 mm","basis":"双人书桌图面长度","loc":[4160,2530,-139.3454],"turn":[0.076047,-0.08,73]},{"key":"guest","label":"次卧","name":"次卧","room":"second","copy":"次卧床头与书桌靠平面图右墙，衣柜转到门侧。浅橄榄色和米白色与客厅呼应，窗外保留空调机位。","dim":"3,160 × 4,460 mm","basis":"次卧模型内墙净距","loc":[8600,6420,58.4847],"turn":[0.197249,-0.148,70]},{"key":"laundry","label":"生活阳台","name":"生活阳台","room":"terrace","copy":"洗衣机和水槽位于阳台尽端，对侧布置储物柜。窗台与家政台的高度关系需按实际窗扇和设备复核。","dim":"1,600 mm","basis":"阳台纵向轴距","loc":[4890,10857,8.1775],"turn":[1.313473,-0.2,79]},{"key":"library","label":"电视墙","name":"整墙收纳","room":"lounge","copy":"两侧高柜之间留出电视位，木色开放格穿插在奶白柜门之间，底部接一排低柜。","dim":"1,598 mm","basis":"电视低柜图面宽度","loc":[7245,7070,156.7908],"turn":[-2.808289,-0.08,87]},{"key":"chairs","label":"藤编餐椅","name":"餐桌细部","room":"table","copy":"藤编靠背与花布椅面围着长桌。双柱底座让开座位，浅色石材面沿桌边倒圆。","dim":"760 mm","basis":"桌面完成高度暂定","loc":[7225,4940,-135.411],"turn":[0.07389,-0.215,66]},{"key":"linen","label":"床品","name":"主卧织物","room":"primary","copy":"黑灰花枝印在亚麻色床品上。浅色床尾毯沿床侧垂落，露出床框和两旁的边几。","dim":"1,800 mm","basis":"主卧床位图面宽度","loc":[2660,9660,-143.4757],"turn":[-0.016436,-0.23,66]},{"key":"roses","label":"拱龛","name":"玄关拱龛","room":"entrance","copy":"拱形黑框嵌在灰蓝抽屉上方。竖纹玻璃藏住背面基层，龛内的小射灯照亮花器和石材台面。","dim":"300 mm","basis":"入户柜身暂定深度","loc":[6950,4440,72.8104],"turn":[-0.194961,-0.045,70]}],panos={"lounge":"pano/lounge.jpg","table":"pano/table.jpg","entrance":"pano/entrance.jpg","vestibule":"pano/vestibule.jpg","primary":"pano/primary.jpg","loggia":"pano/loggia.jpg","water":"pano/water.jpg","wash":"pano/wash.jpg","cook":"pano/cook.jpg","work":"pano/work.jpg","second":"pano/second.jpg","terrace":"pano/terrace.jpg"},sheets={plan:"plan.svg",entry:"entry.svg"};
+<script>const shots=[{"key":"daylight","label":"客厅","name":"客厅全景","room":"lounge","copy":"浅色沙发沿平面图右侧墙面摆放。客厅与生活阳台用圆角黑套衔接，暖橡木色人字拼木纹砖连续铺过门洞。","dim":"4,200 mm","basis":"客厅横向轴距","loc":[4345,6572,42.997],"turn":[0.25021,-0.127,76]},{"key":"doorway","label":"沙发墙","name":"沙发背景","room":"lounge","copy":"正中留一块宽画框，两边用窄线框收住黄铜壁灯。下半墙做分层横线，用哑黑踢脚线压住底边。","dim":"3,400 mm","basis":"次卧门边至阳台墙面","loc":[4500,10130,-27.4744],"turn":[-0.24121,-0.04,64]},{"key":"ceiling","label":"吊顶","name":"客厅吊顶","room":"lounge","copy":"回字边吊向上藏光，沿边用小尺度虎头线和连续细线收口。中央花盘配枝形吊灯，省去密排的钢琴键造型。","dim":"188 mm","basis":"边吊下沉暂定值","loc":[4510,6850,53.558],"turn":[0.459686,0.987,84]},{"key":"portal","label":"阳台门洞","name":"阳台门洞","room":"lounge","copy":"两侧直线在顶部转成圆角，保留开阔的中段。窄黑套与黑色房门呼应，颜色和弧度均可再定。","dim":"2,660 mm","basis":"生活阳台原图洞宽","loc":[5820,6200,89.8754],"turn":[0.895007,-0.015,76]},{"key":"dining","label":"餐厅","name":"餐桌背景","room":"table","copy":"按源图把长桌靠在墙边，保留三个座位。墙面用细线和卷叶角花围住一对小画，旁边接黑框玻璃移门。","dim":"1,400 × 800 mm","basis":"餐桌图面尺寸","loc":[7150,5320,-125.009],"turn":[0,-0.076,75]},{"key":"sideboard","label":"餐边柜","name":"餐边柜","room":"table","copy":"靠入户门一侧设置低柜和上柜，中间留出台面。源图中的电箱保留在这段墙上，箱盖和检修空间还要现场核实。","dim":"1,800 × 400 mm","basis":"餐边柜平面范围","loc":[5480,4940,-36.076],"turn":[1.624689,-0.082,82]},{"key":"entry","label":"入户","name":"玄关与客厅","room":"entrance","copy":"从入户门转向客厅，先看到雾蓝抽屉、黑色拱框和奶油白柜门。隔断尽头留出通向起居区的开口。","dim":"1,600 mm","basis":"入户隔断图面总宽","loc":[5990,4260,57.2445],"turn":[0.233403,-0.17,83]},{"key":"cabinet","label":"柜体正面","name":"入户柜正面","room":"entrance","copy":"入户侧分两格，一格是拱龛、长虹玻璃与三抽，另一格为通高柜。柜身平面按 300 mm 深试排，另留 100 mm 作背衬。","dim":"800 + 800 mm","basis":"入户侧两格宽度","loc":[6840,4050,87.8524],"turn":[0.043046,-0.12,81]},{"key":"back","label":"隔断背面","name":"隔断背面","room":"lounge","copy":"客厅一侧用护墙线条和花卉画收面。模型中单独预留通长、通高的实基层，材料、连接和承载仍由现场与柜厂复核。","dim":"100 mm","basis":"背面基层暂留厚度","loc":[5540,8110,-57.8581],"turn":[-1.211333,0.007,71]},{"key":"console","label":"端景","name":"过道端景","room":"vestibule","copy":"书房门外保留浅弧端景，半圆窄桌上摆放陶瓶，灯光落在静物画上。黑色门扇用弧形线脚和黄铜执手收口。","dim":"890.5 mm","basis":"书房门洞图元宽度","loc":[2660,4230,-15.66],"turn":[-0.012758,-0.08,73]},{"key":"master","label":"主卧","name":"主卧全景","room":"primary","copy":"床头靠图纸左侧的实墙。黑色弧形床头和烛台式吊灯相呼应，花纹织物、壁灯与小画把色调放柔。","dim":"3,460 × 4,560 mm","basis":"主卧模型内墙净距","loc":[3460,6590,137.0902],"turn":[0,-0.076,75]},{"key":"bedlight","label":"主卧顶面","name":"主卧吊顶","room":"primary","copy":"衣柜上方补齐封板，四周以虎头线勾边，中央保留完整平顶与浅浮雕花盘。柜顶和窗帘盒标高还需结合梁位。","dim":"148 mm","basis":"主卧边吊下沉暂定值","loc":[3180,9960,-138.2527],"turn":[-0.009921,1.038,78]},{"key":"reading","label":"休闲阳台","name":"休闲阳台","room":"loggia","copy":"在主卧门洞外保留一把木扶手椅和小圆几，靠另一侧布置绿植和储物柜。窗台与防护栏杆高度按方案预设。","dim":"3,220 mm","basis":"原图休闲阳台洞宽","loc":[1030,10554,24.8444],"turn":[2.019382,-0.27,78]},{"key":"bath","label":"卫生间","name":"卫浴与壁龛","room":"water","copy":"浅底花枝砖和米白墙砖之间嵌一道黑腰线，壁龛留在浴缸侧面。浴缸位置沿用原图的暂定方案。","dim":"1,400 × 800 mm","basis":"源图浴缸预留位","loc":[1400,3255,108.6418],"turn":[0.002378,-0.33,85]},{"key":"shower","label":"淋浴","name":"淋浴区","room":"water","copy":"淋浴区设黑框玻璃隔断，搭配银色花洒和深色百叶。四瓣黑色嵌花落在地砖交缝处。","dim":"300 × 300 mm","basis":"地砖暂定规格","loc":[1320,4570,-107.7824],"turn":[-3.906345,0.02,87]},{"key":"vanity","label":"干区","name":"独立干区","room":"wash","copy":"洗手台独立设在卫浴门外。镜框和龙头选暖铜色，深色竖纹柜门与两侧壁灯呼应玄关。","dim":"1,200 × 600 mm","basis":"洗手台图面范围","loc":[2600,3995,-93.1688],"turn":[-0.00211,-0.126,84]},{"key":"kitchen","label":"厨房","name":"厨房操作台","room":"cook","copy":"窗下布置水槽，灶台转到侧墙，冰箱靠餐厅一侧。三联动移门以闭合状态展示，轨道和开启净宽待现场深化。","dim":"2,460 mm","basis":"厨房模型内墙净宽","loc":[6946,2395,-115.5702],"turn":[0.06165,-0.25,84]},{"key":"study","label":"书房","name":"双人书房","room":"work","copy":"双人书桌沿左墙并排布置，侧边保留飘窗。书架下预留灯带，对面布置通高衣柜。","dim":"2,340 mm","basis":"双人书桌图面长度","loc":[4160,2530,-139.3454],"turn":[0.076047,-0.08,73]},{"key":"guest","label":"次卧","name":"次卧","room":"second","copy":"次卧床头与书桌靠平面图右墙，衣柜转到门侧。浅橄榄色和米白色与客厅呼应，窗外保留空调机位。","dim":"3,160 × 4,460 mm","basis":"次卧模型内墙净距","loc":[8600,6420,58.4847],"turn":[0.197249,-0.148,70]},{"key":"laundry","label":"生活阳台","name":"生活阳台","room":"terrace","copy":"洗衣机和水槽位于阳台尽端，对侧布置储物柜。窗台与家政台的高度关系需按实际窗扇和设备复核。","dim":"1,600 mm","basis":"阳台纵向轴距","loc":[4890,10857,8.1775],"turn":[0.507501,-0.26,84]},{"key":"library","label":"电视墙","name":"整墙收纳","room":"lounge","copy":"两侧高柜之间留出电视位，木色开放格穿插在奶白柜门之间，底部接一排低柜。","dim":"1,598 mm","basis":"电视低柜图面宽度","loc":[7245,7070,156.7908],"turn":[-2.808289,-0.08,87]},{"key":"chairs","label":"藤编餐椅","name":"餐桌细部","room":"table","copy":"藤编靠背与花布椅面围着长桌。双柱底座让开座位，浅色石材面沿桌边倒圆。","dim":"760 mm","basis":"桌面完成高度暂定","loc":[7225,4940,-135.411],"turn":[0.07389,-0.215,66]},{"key":"linen","label":"床品","name":"主卧织物","room":"primary","copy":"黑灰花枝印在亚麻色床品上。浅色床尾毯沿床侧垂落，露出床框和两旁的边几。","dim":"1,800 mm","basis":"主卧床位图面宽度","loc":[2660,9660,-143.4757],"turn":[-0.016436,-0.23,66]},{"key":"roses","label":"拱龛","name":"玄关拱龛","room":"entrance","copy":"拱形黑框嵌在灰蓝抽屉上方。竖纹玻璃藏住背面基层，龛内的小射灯照亮花器和石材台面。","dim":"300 mm","basis":"入户柜身暂定深度","loc":[6950,4440,72.8104],"turn":[-0.194961,-0.045,70]}],destinations={"lounge":[[19,0.99368,-0.346125],[18,-0.840886,-0.122229],[9,-1.920958,-0.418886],[6,-1.586913,-0.141427]],"terrace":[[0,-0.191382,-0.866038]],"second":[[0,-2.826729,-0.314098]],"entrance":[[0,0.742965,-0.392534],[4,-3.922458,-0.302453],[9,1.456645,-0.285253]],"table":[[16,0.779043,-0.125055],[6,4.190229,-0.548802],[0,4.846873,-0.409193]],"cook":[[4,3.967685,-0.432732]],"vestibule":[[6,0.938355,-0.35873],[0,1.644249,-0.592384],[17,-0.743943,-0.270116],[15,-1.680094,-0.347535],[10,3.167289,-0.340454]],"wash":[[13,-1.037081,-0.382889],[9,1.666576,-0.589492]],"water":[[15,-1.818751,-0.425316]],"work":[[9,3.629346,-0.512424]],"primary":[[12,-0.830956,-0.274493],[9,-4.3368,-0.226055]],"loggia":[[10,0.241444,-0.861058]]},panos={"lounge":"pano/lounge.jpg","table":"pano/table.jpg","entrance":"pano/entrance.jpg","vestibule":"pano/vestibule.jpg","primary":"pano/primary.jpg","loggia":"pano/loggia.jpg","water":"pano/water.jpg","wash":"pano/wash.jpg","cook":"pano/cook.jpg","work":"pano/work.jpg","second":"pano/second.jpg","terrace":"pano/terrace.jpg"},sheets={plan:"plan.svg",entry:"entry.svg"};
 const one=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)];
 const track=one('#track'),rail=one('#rail'),plate=one('#drawing'),zoom=one('#zoomdialog'),planModal=one('#mapdialog'),docModal=one('#sheetdialog'),still=one('#enlarge'),pano=one('#pan'),film=all('.frame'),mini=all('.tile'),panTools=one('#panTools'),bigTools=one('#bigTools');
 let current=-1,viewToken=0,frameWait=0,captionTimer=0,sheet='plan';
@@ -317,7 +332,18 @@ function railStatus(){one('#railLeft').disabled=rail.scrollLeft<=3;one('#railRig
 rail.onscroll=railStatus;
 one('#railLeft').onclick=()=>rail.scrollBy({left:-rail.clientWidth*.72,behavior:smooth()});
 one('#railRight').onclick=()=>rail.scrollBy({left:rail.clientWidth*.72,behavior:smooth()});
+const statusPanel=one('#panStatus'),again=one('#again');
+function pending(message,retry){
+ statusPanel.hidden=!message;statusPanel.querySelector('span').textContent=message||'';
+ again.hidden=!retry;again.onclick=retry||null;
+ if(retry&&zoom.open)again.focus({preventScroll:true})
+}
+still.addEventListener('load',()=>{if(!still.hidden)pending()});
+still.addEventListener('error',()=>{
+ if(zoom.open&&!still.hidden)pending('这张图片没能载入，请检查网络后重试。',()=>{pending('正在载入图片…');still.src=one('#save').href})
+});
 function showBig(){
+ pending();ports.hidden=true;ready=false;
  viewToken++;let d=shots[current];
  still.hidden=false;pano.hidden=true;panTools.hidden=true;bigTools.hidden=false;
  const img=film[current].querySelector('img');
@@ -330,6 +356,21 @@ one('#expand').onclick=showBig;
 film.forEach((el,i)=>el.addEventListener('click',e=>{if(current===i)showBig()}));
 const rot={yaw:0,pitch:0,fov:74};
 let pipeline=null,ready=false;
+async function sphereSource(path){
+ if(location.protocol!=='file:'||!window.localSpheres)return path
+ const key=path.split('/').pop()
+ if(window.localSpheres[key])return window.localSpheres[key]
+ return new Promise((ok,bad)=>{
+   const el=document.createElement('script')
+   el.onload=()=>{
+     const url=window.localSpheres[key]
+     delete window.localSpheres[key];el.remove()
+     if(url)ok(url);else bad(new Error('missing panorama'))
+   }
+   el.onerror=()=>{el.remove();bad(new Error('offline image file'))}
+   el.src=path+'.js';document.head.append(el)
+ })
+}
 function webglView(){
  const opts={antialias:false,alpha:false,preserveDrawingBuffer:false};
  const gl2=pano.getContext('webgl2',opts);
@@ -337,38 +378,76 @@ function webglView(){
  if(!gl)return null;
  const pr=gl.createProgram();
  function shader(k,src){const unit=gl.createShader(k);gl.shaderSource(unit,src);gl.compileShader(unit);if(!gl.getShaderParameter(unit,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(unit));gl.attachShader(pr,unit)}
- shader(gl.VERTEX_SHADER,'attribute vec2 pos;varying vec2 q;void main(){q=pos;gl_Position=vec4(pos,0.,1.);}');
- shader(gl.FRAGMENT_SHADER,`precision highp float;
- varying vec2 q;uniform vec4 camera;uniform sampler2D frame;
+ const version=gl2?'#version 300 es\n':'';
+ shader(gl.VERTEX_SHADER,version+(gl2?'in vec2 pos;out vec2 q;':'attribute vec2 pos;varying vec2 q;')+'void main(){q=pos;gl_Position=vec4(pos,0.,1.);}');
+ // At the longitude seam neighbouring texels may differ by one full turn. Use the shorter angular distance for the mip level.
+ const sample=gl2?`vec2 dx=dFdx(coord),dy=dFdy(coord);
+   dx.x-=floor(dx.x+.5);dy.x-=floor(dy.x+.5);
+   dx.x=clamp(dx.x,-.002,.002);dy.x=clamp(dy.x,-.002,.002);
+   pixel=textureGrad(frame,coord,dx*.87,dy*.87);`:'gl_FragColor=texture2D(frame,coord);';
+ shader(gl.FRAGMENT_SHADER,version+`precision highp float;
+ ${gl2?'in vec2 q; out vec4 pixel;':'varying vec2 q;'}uniform vec4 camera;uniform sampler2D frame;
  void main(){
    vec3 v=normalize(vec3(q.x*camera.x*camera.y,q.y*camera.y,1.));
    float a=cos(camera.z),b=sin(camera.z);
    vec2 yz=vec2(v.y*a+v.z*b,v.z*a-v.y*b);
-   vec2 coord=vec2(fract(.5+(atan(v.x,yz.y)+camera.w)/6.28318530718),.5+asin(clamp(yz.x,-1.,1.))/3.14159265359);
-   gl_FragColor=texture2D(frame,coord);
+   vec2 coord=vec2(.5+(atan(v.x,yz.y)+camera.w)/6.28318530718,.5+asin(clamp(yz.x,-1.,1.))/3.14159265359);
+   ${sample}
  }`);
  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));
  gl.useProgram(pr);const attr=gl.getAttribLocation(pr,'pos'),cam=gl.getUniformLocation(pr,'camera');
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
  gl.enableVertexAttribArray(attr);gl.vertexAttribPointer(attr,2,gl.FLOAT,false,0,0);
  const tex=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
- for(const [k,v]of [[gl.TEXTURE_WRAP_S,gl.REPEAT],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+ for(const [k,v]of [[gl.TEXTURE_WRAP_S,gl.REPEAT],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl2?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
  gl.uniform1i(gl.getUniformLocation(pr,'frame'),0);
  return {
   load(src){
    let im=src;let cap=gl.getParameter(gl.MAX_TEXTURE_SIZE);
    if(!gl2 && (src.width&(src.width-1)))cap=2**Math.floor(Math.log2(Math.min(cap,src.width)));
    if(cap<src.width){im=document.createElement('canvas');im.width=cap;im.height=cap/2;im.getContext('2d').drawImage(src,0,0,cap,cap/2)}
-   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);if(gl.getError()!==gl.NO_ERROR)throw Error("Panorama texture")
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);if(gl2)gl.generateMipmap(gl.TEXTURE_2D);if(gl.getError()!==gl.NO_ERROR)throw Error("Panorama texture")
   },
   draw(){
    const dpr=Math.min(2,devicePixelRatio||1),w=Math.round(pano.clientWidth*dpr),h=Math.round(pano.clientHeight*dpr);if(!w||!h)return;
    if(pano.width!==w||pano.height!==h){pano.width=w;pano.height=h}
-   gl.viewport(0,0,w,h);gl.uniform4f(cam,w/h,Math.tan(rot.fov*Math.PI/360),rot.pitch,rot.yaw);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)
+   gl.viewport(0,0,w,h);gl.uniform4f(cam,w/h,Math.tan(rot.fov*Math.PI/360),rot.pitch,rot.yaw%(2*Math.PI));gl.drawArrays(gl.TRIANGLE_STRIP,0,4)
   }
  }
 }
-function redraw(){if(!pano.hidden&&zoom.open&&pipeline&&ready){cancelAnimationFrame(frameWait);frameWait=requestAnimationFrame(()=>pipeline.draw())}}
+const ports=one('#ports'),pinButton=one('#pins'),panLight=one('#vrLight')
+let activePorts=[]
+function plot(){
+ if(!ready||!zoom.open||pano.hidden||pinButton.getAttribute('aria-pressed')==='false'){ports.hidden=true;return}
+ ports.hidden=false
+ const w=pano.clientWidth,h=pano.clientHeight,f=h*.5/Math.tan(rot.fov*Math.PI/360)
+ const a=Math.cos(rot.pitch),b=Math.sin(rot.pitch)
+ const seen=[]
+ for(const {angle,grade,el} of activePorts){
+   const dir=angle-rot.yaw,z=Math.cos(dir),depth=grade*b+z*a
+   const x=w*.5+f*Math.sin(dir)/depth,y=h*.5-f*(grade*a-z*b)/depth
+   const pad=el.dataset.full==='1'?56:46
+   const valid=depth>.1&&x>=pad&&x<=w-pad&&y>27&&y<h-27&&!seen.some(([u,v])=>Math.abs(u-x)<106&&Math.abs(v-y)<51)
+   el.hidden=!valid
+   if(!valid)continue
+   seen.push([x,y]);el.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px) translate(-50%,-50%)'
+ }
+}
+function linksForView(key){
+ ports.replaceChildren()
+ activePorts=destinations[key].map(([i,angle,grade])=>{
+  const el=document.createElement('button'),label=[...station.options].find(s=>s.value===String(i)).textContent
+  el.type='button';el.textContent=label;el.dataset.jump=i;el.dataset.full=label.length>2?'1':'0'
+  el.setAttribute('aria-label','前往'+label)
+  el.addEventListener('click',()=>{if(ready){go(i,true);immersive()}})
+  ports.append(el);return {angle,grade,el}
+ })
+}
+pinButton.addEventListener('click',()=>{
+ pinButton.setAttribute('aria-pressed',String(pinButton.getAttribute('aria-pressed')!=='true'));redraw()
+})
+panLight?.addEventListener('click',()=>{if(ready){setLight(!dusk);immersive(true)}})
+function redraw(){if(!pano.hidden&&zoom.open&&pipeline&&ready){cancelAnimationFrame(frameWait);frameWait=requestAnimationFrame(()=>{pipeline.draw();plot()})}}
 function orient(){
  const {turn}=shots[current];rot.yaw=turn[0];rot.pitch=turn[1];
  const aspect=pano.clientWidth/Math.max(1,pano.clientHeight);
@@ -376,26 +455,44 @@ function orient(){
 }
 function orbit(dx,dy){rot.yaw+=dx;rot.pitch=clamp(rot.pitch+dy,-Math.PI/2,Math.PI/2);redraw()}
 function lens(diff){rot.fov=clamp(rot.fov+diff,32,103);redraw()}
-async function immersive(){
+function mark360(visible){
+ const url=new URL(location.href)
+ if(visible)url.searchParams.set('view','360')
+ else if(url.searchParams.get('view')==='360')url.searchParams.delete('view')
+ try{history.replaceState(null,'',url)}catch{}
+}
+async function immersive(hold=false){
+ mark360(true);
+ ports.hidden=true;touches.clear();pending();
+ if(panLight)panLight.textContent=dusk?'日景':'晚景';
  let key=shots[current].room,token=++viewToken;ready=false;
  one('#photoTitle').textContent=shots[current].name+' · 载入全景…';
- pano.style.visibility='hidden';station.value=String(shots.findIndex(d=>d.room===key));one('#save').href=pathVR(key);one('#save').download='法式居所-'+shots[current].name+'-360.jpg';
+ pano.style.visibility='hidden';station.value=String(shots.findIndex(d=>d.room===key));one('#save').href=pathVR(key);one('#save').download='法式居所-'+shots[current].name+'-'+labelTime()+'-360.jpg';
  still.hidden=true;pano.hidden=false;bigTools.hidden=true;panTools.hidden=false;
  if(!zoom.open)zoom.showModal();
+ let waitingImage=false
+ const delay=setTimeout(()=>{if(zoom.open&&token===viewToken&&!ready)pending('正在载入'+station.selectedOptions[0].text+'全景…')},410)
  try{
   if(!pipeline)pipeline=webglView();
   if(!pipeline)throw Error('WebGL');
-  const item=new Image();item.src=pathVR(key);await item.decode();
+  waitingImage=true;const item=new Image();
+  item.src=await sphereSource(pathVR(key));await item.decode();waitingImage=false;
   if(token!==viewToken||!zoom.open)return;
-  pipeline.load(item);pano.style.visibility='visible';one('#photoTitle').textContent=shots[current].name+' · '+labelTime()+'环视';ready=true;orient();pano.focus({preventScroll:true});
+  pipeline.load(item);linksForView(key);pending();pano.style.visibility='visible';one('#photoTitle').textContent=shots[current].name+' · '+labelTime()+'环视';ready=true;if(hold===true)redraw();else orient();pano.focus({preventScroll:true});
  }catch{
   if(!zoom.open||viewToken!==token)return;
+  pending()
+  if(waitingImage){
+   one('#photoTitle').textContent=shots[current].name+' · '+labelTime()+'环视'
+   pending('全景图没能载入，请检查网络后重试。',()=>immersive(hold))
+   return
+  }
   pano.hidden=true;panTools.hidden=true;still.hidden=false;still.src=pathVR(key);still.alt='此浏览器仅支持查看展开的全景图';one('#photoTitle').textContent='全景展开图 · 请启用 WebGL 环视';
- }
+ }finally{clearTimeout(delay)}
 }
-pano.addEventListener('webglcontextlost',ev=>{ev.preventDefault();ready=false;pipeline=null;if(zoom.open&&!pano.hidden){pano.hidden=true;panTools.hidden=true;still.hidden=false;still.src=pathVR(shots[current].room);still.alt='展开的全景图';one('#photoTitle').textContent='全景展开图 · 可关闭后重新打开'}})
-zoom.addEventListener('close',()=>{viewToken++;ready=false;cancelAnimationFrame(frameWait);touches.clear()});
-one('#immerse').onclick=immersive;one('#reset').onclick=orient;one('#tele').onclick=()=>lens(-8);one('#wide').onclick=()=>lens(8);
+pano.addEventListener('webglcontextlost',ev=>{ev.preventDefault();ports.hidden=true;ready=false;pipeline=null;if(zoom.open&&!pano.hidden){pano.hidden=true;panTools.hidden=true;still.hidden=false;still.src=pathVR(shots[current].room);still.alt='展开的全景图';one('#photoTitle').textContent='全景展开图 · 可关闭后重新打开'}})
+zoom.addEventListener('close',()=>{mark360(false);pending();ports.hidden=true;viewToken++;ready=false;cancelAnimationFrame(frameWait);touches.clear()});
+one('#immerse').onclick=()=>immersive();one('#reset').onclick=orient;one('#tele').onclick=()=>lens(-8);one('#wide').onclick=()=>lens(8);
 let touches=new Map(),pinch=0;
 const span=()=>{const [a,b]=[...touches.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
 pano.addEventListener('pointerdown',e=>{pano.setPointerCapture(e.pointerId);touches.set(e.pointerId,{x:e.clientX,y:e.clientY});if(touches.size===2)pinch=span()});
@@ -481,7 +578,10 @@ function jumpFromAddress(){
  if(Number.isInteger(value)&&value>=1&&value<=shots.length)go(value-1,true);
  else go(0,true)
 }
-jumpFromAddress();window.addEventListener('hashchange',jumpFromAddress);railStatus();
+jumpFromAddress();window.addEventListener('hashchange',()=>{
+ jumpFromAddress();if(zoom.open){if(!pano.hidden)immersive();else showBig()}
+});railStatus();
+if(!one('#immerse').hidden&&new URL(location.href).searchParams.get('view')==='360')requestAnimationFrame(()=>immersive());
 new ResizeObserver(()=>{if(current>=0)track.scrollLeft=current*track.clientWidth;railStatus();redraw()}).observe(one('.visual'));
 new ResizeObserver(redraw).observe(pano);
 
